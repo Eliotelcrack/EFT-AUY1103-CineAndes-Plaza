@@ -1,0 +1,6 @@
+region           = "us-east-1"
+project_name     = "cineandes-stream"
+student_initials = "mp"
+ambiente         = "dev"
+vpc_cidr         = "10.60.0.0/16"
+instance_type    = "t3.small"

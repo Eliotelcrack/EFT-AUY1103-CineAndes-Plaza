@@ -1,0 +1,39 @@
+#!/bin/bash
+# Página de ejemplo del catálogo de CineAndes Stream.
+# El contenido se genera con templatefile(): los valores vienen de Terraform.
+set -euo pipefail
+
+dnf update -y
+dnf install -y httpd
+
+cat > /var/www/html/index.html <<HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>CineAndes Stream | ${nombre_servidor}</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 3rem; color: #1b2733; }
+    h1 { color: #7a1f2b; }
+    table { border-collapse: collapse; margin-top: 1.5rem; }
+    th, td { border: 1px solid #c9b9bb; padding: 6px 14px; text-align: left; }
+    th { background: #f6ecec; }
+  </style>
+</head>
+<body>
+  <h1>CineAndes Stream - catálogo de cine independiente</h1>
+  <p>Infraestructura desplegada con Terraform sobre Amazon Linux 2023.</p>
+  <table>
+    <tr><th>Servidor</th><td>${nombre_servidor}</td></tr>
+    <tr><th>Ambiente</th><td>${ambiente}</td></tr>
+    <tr><th>Tipo de instancia</th><td>${tipo_instancia}</td></tr>
+    <tr><th>Zona</th><td>${zona}</td></tr>
+    <tr><th>Autor</th><td>Marcelo Plaza (${iniciales})</td></tr>
+    <tr><th>Hostname</th><td>HOSTNAME_PLACEHOLDER</td></tr>
+  </table>
+</body>
+</html>
+HTML
+
+sed -i "s/HOSTNAME_PLACEHOLDER/$(hostname)/" /var/www/html/index.html
+systemctl enable --now httpd
