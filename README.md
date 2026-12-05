@@ -86,6 +86,7 @@ En `evidencias/capturas/` están las capturas usadas en el informe:
 | `06_apply_outputs_crop.png` | Resultado del apply y salidas |
 | `07_http_crop.png` | La instancia responde 200 |
 | `08_navegador.png` | La página del catálogo abierta en el navegador |
+| `09_destroy_crop.png` | `terraform destroy` y el resumen de recursos eliminados |
 
 El informe completo, con estas mismas capturas y el detalle de cada punto, está en
 `informe/Informe_EFT_CineAndes_Plaza_Marcelo.pdf`.
